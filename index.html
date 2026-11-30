@@ -166,12 +166,12 @@ const I18N = {
     modeBtn: n => `🎹 演奏方式：${n === 1 ? '一根' : n === 3 ? '三根' : '五根'}手指`, modeSet: n => `已切换为 ${n} 指演奏`,
     camTip: '拖动移动 · 拖右下角缩放 · 双击还原',
     replay: '🔄 重玩 <small>手指停在这里 / 点击</small>', replayed: '🎄 重新开始！双手握拳，把星光聚成圣诞树',
-    banner: '🎶 圣诞树正在为你示范…看完前 6 天日历，就轮到你弹同样的 6 句啦', skip: '☝️ 跳过开场 ⏭ <small>手指停在这里 / 点击 / S</small>',
+    banner: '🎶 圣诞树正在弹副歌…看完前 6 天日历，就轮到你接着弹下一段（左右手都要用）', skip: '☝️ 跳过开场 ⏭ <small>手指停在这里 / 点击 / S</small>',
     greetZh: '圣诞快乐<br>感谢你陪我度过的这一年', greetBtn: '☝️ 结束 🎄 <small>手指停在这里 / 点击</small>',
     end1: '✊✊ 握紧双拳，把这一年的回忆攥在手心', end1s: '握得越久，圣诞树转得越快、越亮', end2: '🖐🖐 张开双手，把回忆撒向夜空！',
     end3: '✊✊ 再握拳，把星光聚回圣诞树', end3s: '张开、握拳，可以一直玩下去', endAlt: '没有摄像头？按住鼠标或 G 键 = 握拳，松开 = 张开',
     r1: '🎹 两边是钢琴键盘：左边低音，右边高音', r2: '✋ 手放在琴键上方，手指像弹琴一样往下按就会出声，只有该弹的音才会响',
-    r3: '✨ 跟着发光的琴键弹，树上同色的彩球也会一起亮', r4: '🎁 树已经示范了 6 句、打开前 6 天；轮到你弹同样的 6 句，每弹完一句开一天（7–12）',
+    r3: '✨ 跟着发光的琴键弹，树上同色的彩球也会一起亮', r4: '🎁 树弹完副歌、打开了前 6 天；轮到你接着弹下一段，左右两边钢琴都会用到，每弹完一句开一天（7–12）',
     r5: '👋👋 双手一起向下拍 3 次：让树自己演奏，再拍 3 次停下', r6: '❄️ 手在屏幕最顶部晃一晃：会下雪',
     go: '准备好啦，就拍拍手', clapTip: '先把两只手张开放到镜头前，再用力拍一下', readyBtn: '没摄像头？点这里或按空格开始',
     seen0: '👀 还没看到手', seen1: '👀 只看到一只手', seen2: '👀 看到两只手，先张开', seenOpen: '👐 张开了，拍！',
@@ -181,7 +181,7 @@ const I18N = {
     noCam: '没拿到摄像头，可以按住鼠标聚树、点琴键弹奏', loading: '正在加载手势识别…', loaded: '手势识别好啦 ✋ 双手握拳试试', loadFail: '手势模型加载失败，先用鼠标玩吧',
     slap: n => `👋👋 拍了 ${n}/3 下`, nextSong: n => `🎵 下一首：《${n}》`,
     autoOn: '▶ 树自己演奏啦（双手再拍 3 次停下）', autoOff: '⏸ 停下了，换你来弹 🎹', go2: '开始！跟着发光的琴键弹 🎹',
-    stIntro: (n, c) => `🎶 树的示范 · 《${n}》 · 🎁 第 ${c}/6 天`,
+    stIntro: (n, c) => `🎶 树在弹副歌 · 《${n}》 · 🎁 第 ${c}/6 天`,
     stFree: '🎹 自由弹奏：所有琴键都能弹 · 🎁 12/12 天都已打开',
     stPlay: (n, p, tot, a, o) => `🎄 《${n}》 第 ${p}/${tot} 句 · ${a ? '▶ 自动演奏中' : '🎹 跟弹'} · 🎁 已开 ${o}/12`,
     photos: n => n >= 12 ? `📷 已换成你的照片（用前 12 张）` : `📷 已换成你的 ${n} 张照片，其余 ${12 - n} 天用默认照片`, wishes: n => `📝 导入了 ${n} 条祝福`,
@@ -200,12 +200,12 @@ const I18N = {
     modeBtn: n => `🎹 Mode: ${n === 1 ? 'one finger' : n === 3 ? 'three fingers' : 'five fingers'}`, modeSet: n => `Now playing with ${n} finger${n > 1 ? 's' : ''}`,
     camTip: 'Drag to move · drag corner to resize · double-click to reset',
     replay: '🔄 Play again <small>hold a finger here / click</small>', replayed: '🎄 Starting over! Make two fists to gather the tree',
-    banner: '🎶 The tree is showing you how… after the first 6 days, you play the same 6 phrases', skip: '☝️ Skip intro ⏭ <small>hold a finger here / click / S</small>',
+    banner: '🎶 The tree plays the chorus… after the first 6 days, you play the next part (both hands!)', skip: '☝️ Skip intro ⏭ <small>hold a finger here / click / S</small>',
     greetZh: 'Thank you for spending<br>this year with me', greetBtn: '☝️ Finish 🎄 <small>hold a finger here / click</small>',
     end1: '✊✊ Clench both fists — hold this year’s memories tight', end1s: 'The longer you hold, the faster and brighter the tree spins', end2: '🖐🖐 Now open your hands — scatter the memories into the sky!',
     end3: '✊✊ Make fists again to gather the stars into a tree', end3s: 'Open, clench — play as long as you like', endAlt: 'No camera? Hold the mouse or G = fist, release = open',
     r1: '🎹 A piano on each side: low notes on the left, high on the right', r2: '✋ Hover over the keys and press down like on a real piano — only the right note will sound',
-    r3: '✨ Follow the glowing key — the same-coloured bauble on the tree lights up too', r4: '🎁 The tree played 6 phrases and opened days 1–6; now play the same 6 — each one opens the next day (7–12)',
+    r3: '✨ Follow the glowing key — the same-coloured bauble on the tree lights up too', r4: '🎁 The tree played the chorus and opened days 1–6; now you play the next part on both pianos — each line opens the next day (7–12)',
     r5: '👋👋 Slap down with both hands 3 times to let the tree play; 3 more times to stop', r6: '❄️ Wave a hand at the very top of the screen: snow',
     go: 'Ready? Give a clap', clapTip: 'Open both hands in front of the camera, then clap firmly', readyBtn: 'No camera? Click here or press Space',
     seen0: '👀 No hands yet', seen1: '👀 Only one hand', seen2: '👀 Both hands seen — open them first', seenOpen: '👐 Open — now clap!',
@@ -215,7 +215,7 @@ const I18N = {
     noCam: 'No camera — hold the mouse to grow the tree and click keys to play', loading: 'Loading hand tracking…', loaded: 'Hand tracking ready ✋ Make two fists', loadFail: 'Hand model failed to load — try the mouse',
     slap: n => `👋👋 Slap ${n}/3`, nextSong: n => `🎵 Next: “${n}”`,
     autoOn: '▶ The tree is playing (slap 3 times to stop)', autoOff: '⏸ Stopped — your turn 🎹', go2: 'Go! Follow the glowing keys 🎹',
-    stIntro: (n, c) => `🎶 The tree shows you · “${n}” · 🎁 Day ${c}/6`,
+    stIntro: (n, c) => `🎶 The tree plays the chorus · “${n}” · 🎁 Day ${c}/6`,
     stFree: '🎹 Free play: every key works · 🎁 All 12 days opened',
     stPlay: (n, p, tot, a, o) => `🎄 “${n}” phrase ${p}/${tot} · ${a ? '▶ Autoplay' : '🎹 Your turn'} · 🎁 Opened ${o}/12`,
     photos: n => n >= 12 ? `📷 Using your photos (first 12)` : `📷 Using your ${n} photos; the other ${12 - n} days keep the defaults`, wishes: n => `📝 Imported ${n} wishes`,
@@ -260,15 +260,20 @@ const balls = keys.map((k, i) => {
 /* ---------------- 歌曲（分句）---------------- */
 const P = arr => arr.map(([n, d]) => ({ midi: toMidi(n), d }));
 const songs = [
+  // 前 6 句：副歌，树示范（全在左边低音区）；后 6 句：主歌，玩家接着弹（左右手都要用）
   { name: 'Jingle Bells', zh: '铃儿响叮当', phrases: [
-    P([['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2]]),
-    P([['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4]]),
-    P([['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1]]),
-    P([['E4',.5],['E4',.5],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]]),
-    P([['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2]]),
-    P([['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4]]),
-    P([['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1]]),
-    P([['E4',1],['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]]),
+    P([['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4]]),  // Jingle bells, jingle bells, jingle all the way
+    P([['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1]]),                                         // Oh what fun it is to ride
+    P([['E4',.5],['E4',.5],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]]),                                          // In a one-horse open sleigh, hey!
+    P([['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4]]),  // Jingle bells, jingle bells, jingle all the way
+    P([['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1]]),                                         // Oh what fun it is to ride
+    P([['E4',1],['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]]),                                                     // In a one-horse open sleigh
+    P([['G4',1],['E5',1],['D5',1],['C5',1],['G4',3]]),                                                              // Dashing through the snow
+    P([['G4',.5],['G4',.5],['E5',1],['D5',1],['C5',1],['A4',3]]),                                                   // In a one-horse open sleigh
+    P([['A4',1],['F5',1],['E5',1],['D5',1],['B4',3]]),                                                              // O'er the fields we go
+    P([['G5',1],['G5',1],['F5',1],['D5',1],['E5',3]]),                                                              // Laughing all the way
+    P([['G4',1],['E5',1],['D5',1],['C5',1],['G4',2],['G4',.5],['G4',.5],['E5',1],['D5',1],['C5',1],['A4',3]]),    // Bells on bobtail ring, making spirits bright
+    P([['A4',1],['F5',1],['E5',1],['D5',1],['G5',1],['G5',1],['G5',1],['G5',1],['A5',1],['G5',1],['F5',1],['D5',1],['C5',4]]), // What fun it is to ride and sing a sleighing song tonight
   ]},
   { name: 'We Wish You a Merry Christmas', zh: '我们祝你圣诞快乐', phrases: [
     P([['G4',1],['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5],['A4',1],['A4',1]]),
@@ -284,7 +289,8 @@ const curNote = () => songs[songIdx].phrases[phraseIdx][noteIdx];
 const nextNote = () => {
   const ph = songs[songIdx].phrases[phraseIdx];
   if (noteIdx + 1 < ph.length) return ph[noteIdx + 1];
-  return songs[songIdx].phrases[(phraseIdx + 1) % PHRASES][0];
+  const ni = phraseIdx + 1 >= PHRASES * 2 ? PHRASES : phraseIdx + 1;
+  return songs[songIdx].phrases[ni][0];
 };
 
 /* ---------------- 日历 ---------------- */
@@ -1076,7 +1082,7 @@ function advance() {
   if (noteIdx >= songs[songIdx].phrases[phraseIdx].length) {
     noteIdx = 0; phraseIdx++;
     openNextDay();
-    if (phraseIdx >= PHRASES) phraseIdx = 0;   // 只用《铃儿响叮当》前 6 句
+    if (phraseIdx >= PHRASES * 2) phraseIdx = PHRASES;   // 树弹第 1–6 句，玩家弹第 7–12 句
   }
   updateStatus();
 }
@@ -1099,7 +1105,7 @@ function updateStatus() {
   if (state !== 'play') return;
   if (freePlay) { $('#status').textContent = t('stFree'); return; }
   const s = songs[songIdx];
-  $('#status').textContent = t('stPlay', sname(s), phraseIdx + 1, PHRASES, auto, opened);
+  $('#status').textContent = t('stPlay', sname(s), phraseIdx - PHRASES + 1, PHRASES, auto, opened);
 }
 function startIntro() {
   state = 'intro'; introCount = 0; introEnding = false;
@@ -1122,7 +1128,7 @@ function endIntro(skip) {
 function startPlay() {
   if (state !== 'ready') return;
   state = 'play';
-  songIdx = 0; phraseIdx = 0; noteIdx = 0; auto = false; introEnding = false; opened = PHRASES; recapIdx = 0;
+  songIdx = 0; phraseIdx = PHRASES; noteIdx = 0; auto = false; introEnding = false; opened = PHRASES; recapIdx = 0;
   $('#ready').classList.remove('show');
   ['#help', '#status'].forEach(s => $(s).style.display = 'block');
 

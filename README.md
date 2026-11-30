@@ -1,8 +1,8 @@
 # 🎄 Christmas Piano Advent Tree / 圣诞钢琴日历树
 
-A hand-gesture Christmas web game: gather the stars into a tree with your fists, watch the tree play 6 phrases of Jingle Bells and open days 1–6, then play the same 6 phrases with your fingers to open days 7–12. Finally, pinch the gifts under the pianos and hang them on the tree.
+A hand-gesture Christmas web game: gather the stars into a tree with your fists, watch the tree play the Jingle Bells chorus and open days 1–6, then play the verse ("Dashing through the snow…") across both pianos to open days 7–12. Finally, pinch the gifts under the pianos and hang them on the tree.
 
-用手势玩的圣诞网页小游戏：双手握拳把星光聚成圣诞树，树先示范《铃儿响叮当》6 句、打开第 1–6 天；你再用手指弹同样的 6 句，打开第 7–12 天。最后用拇指和食指捏住钢琴下的礼物，挂到圣诞树上。
+用手势玩的圣诞网页小游戏：双手握拳把星光聚成圣诞树，树先弹《铃儿响叮当》副歌、打开第 1–6 天；你再接着弹主歌（左右两架钢琴都要用），打开第 7–12 天。最后用拇指和食指捏住钢琴下的礼物，挂到圣诞树上。
 
 **Play / 试玩：** https://yllld8848lilyang.github.io/xmas-piano-tree/
 
