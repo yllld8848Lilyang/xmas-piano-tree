@@ -14,5 +14,5 @@ Single-file app: everything is in `index.html`.
 
 ## For the developer / 开发者说明
 
-- Calendar photos live in `photos/` as `p01.jpg` … `p21.jpg` (web-size copies, no EXIF). Days 22–24 reuse p19–p21. To change them, replace the files and update `PHOTO_COUNT` in `index.html`.
-- 日历照片在 `photos/` 文件夹（压缩后的网页版，已去掉拍摄信息）。第 22–24 天重复最后 3 张。
+- Calendar photos live in `photos/` as `p01.jpg` … `p20.jpg` (web-size copies, no EXIF). Days 21–24 reuse p17–p20. To change them, replace the files and update `PHOTO_COUNT` in `index.html`.
+- 日历照片在 `photos/` 文件夹（压缩后的网页版，已去掉拍摄信息）。第 21–24 天重复最后 4 张。

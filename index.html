@@ -284,8 +284,8 @@ const nextNote = () => {
 const DEFAULT_WISH = ['今天也要好好吃饭 🍜','给自己泡一杯热可可 ☕','给想念的人发一条消息 💌','早点睡，梦里会下雪 🌙','出门晒十分钟太阳 ☀️','听一首最爱的歌 🎧','夸夸今天的自己 ✨','整理一下书桌，心情也会变亮 🧹','吃一块甜甜的点心 🍪','拍一张今天的天空 ☁️','给家里打个电话 📞','记得多喝水 💧','做一件拖了很久的小事 ✅','对着镜子笑一下 😊','换上最暖和的毛衣 🧶','把手机放下，散步十分钟 🚶','写下三件今天开心的事 📝','去超市买一样没吃过的零食 🛒','给朋友一个拥抱 🤗','看一部温暖的电影 🎬','冬至快乐，吃点热乎的 🥟','许一个小小的愿望 ⭐','把礼物包好，明天就是平安夜 🎀','平安夜快乐，圣诞快乐！🎄'];
 const DEFAULT_WISH_EN = ['Have a proper meal today 🍜','Make yourself a hot chocolate ☕','Message someone you miss 💌','Sleep early — it might snow in your dreams 🌙','Get ten minutes of sunshine ☀️','Listen to your favourite song 🎧','Give yourself a compliment ✨','Tidy your desk and brighten your mood 🧹','Treat yourself to something sweet 🍪','Take a photo of today’s sky ☁️','Call home 📞','Remember to drink water 💧','Finish one small task you’ve been putting off ✅','Smile at yourself in the mirror 😊','Wear your cosiest jumper 🧶','Put your phone down and walk for ten minutes 🚶','Write down three happy things from today 📝','Buy a snack you’ve never tried 🛒','Give a friend a hug 🤗','Watch a heart-warming film 🎬','Happy winter solstice — eat something warm 🥟','Make a little wish ⭐','Wrap the presents — Christmas Eve is tomorrow 🎀','Merry Christmas Eve, and Merry Christmas! 🎄'];
 let wishes = DEFAULT_WISH.slice(), customWishes = null;
-// 日历照片由开发者放在 photos/ 文件夹：p01–p21 按原文件名顺序；第 22–24 天重复最后 3 张
-const PHOTO_COUNT = 21;
+// 日历照片由开发者放在 photos/ 文件夹：p01–p20 按顺序；第 21–24 天重复最后 4 张
+const PHOTO_COUNT = 20;
 const photoFor = day => { const n = day <= PHOTO_COUNT ? day : PHOTO_COUNT - (24 - day); return `photos/p${String(Math.max(1, n)).padStart(2, '0')}.jpg`; };
 const photoCache = [];
 for (let d = 1; d <= PHOTO_COUNT; d++) { const im = new Image(); im.src = photoFor(d); photoCache.push(im); }
