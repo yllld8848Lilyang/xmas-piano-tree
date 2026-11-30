@@ -101,7 +101,9 @@ input[type=file]{display:none}
 
 <div id="side">
   <button id="modeBtn"></button>
+  <button id="photoBtn" data-i18n="photoBtn"></button>
 </div>
+<input type="file" id="photoIn" accept="image/*" multiple>
 
 <button id="langBtn"></button>
 <div id="status"></div>
@@ -156,20 +158,20 @@ const I18N = {
   zh: {
     langBtn: '🌐 English', title: '🎄 圣诞钢琴日历树', titleH: '🎹 圣诞钢琴日历树',
     startP: '用电脑 Chrome 打开，点下面的按钮，允许使用摄像头', startBtn: '开始 ✨', startNoCam: '没有摄像头也能玩：按住鼠标聚树，点琴键弹奏',
-    h1: '✋ 手指往下按，就能弹琴键（左低音，右高音）；右上角可换 1 / 3 / 5 指', h2: '✨ 跟着发光的琴键弹，同色彩球会一起亮', h3: '🎁 每弹完一句，打开一天惊喜日历（13–24 天）',
+    h1: '✋ 手指往下按，就能弹琴键（左低音，右高音）；右上角可换 1 / 3 / 5 指', h2: '✨ 跟着发光的琴键弹，同色彩球会一起亮', h3: '🎁 每弹完一句，打开一天惊喜日历（第 7–12 天），弹完挂礼物',
     h4: '👋👋 双手一起向下拍 3 次：树自己演奏 / 停止', h5: '❄️ 手在屏幕最顶部晃一晃：下雪',
     hk: '键盘：S 跳过开场 · A 自动演奏 · H 隐藏/显示提示 · V 摄像头 · F 全屏 · [ ] 调手指灵敏度',
-    photoBtn: '📷 选择照片', txtBtn: '📝 导入祝福 txt',
+    photoBtn: '📷 换成我的照片', txtBtn: '📝 导入祝福 txt',
     modeTitle: '选择演奏方式：', m1: '☝️ 一根手指', m3: '🤟 三根手指', m5: '🖐 五根手指',
     modeBtn: n => `🎹 演奏方式：${n === 1 ? '一根' : n === 3 ? '三根' : '五根'}手指`, modeSet: n => `已切换为 ${n} 指演奏`,
     camTip: '拖动移动 · 拖右下角缩放 · 双击还原',
     replay: '🔄 重玩 <small>手指停在这里 / 点击</small>', replayed: '🎄 重新开始！双手握拳，把星光聚成圣诞树',
-    banner: '🎶 圣诞树正在为你演奏…看完 12 天日历，就轮到你啦', skip: '☝️ 跳过开场 ⏭ <small>手指停在这里 / 点击 / S</small>',
+    banner: '🎶 圣诞树正在为你示范…看完前 6 天日历，就轮到你弹同样的 6 句啦', skip: '☝️ 跳过开场 ⏭ <small>手指停在这里 / 点击 / S</small>',
     greetZh: '圣诞快乐<br>感谢你陪我度过的这一年', greetBtn: '☝️ 结束 🎄 <small>手指停在这里 / 点击</small>',
     end1: '✊✊ 握紧双拳，把这一年的回忆攥在手心', end1s: '握得越久，圣诞树转得越快、越亮', end2: '🖐🖐 张开双手，把回忆撒向夜空！',
     end3: '✊✊ 再握拳，把星光聚回圣诞树', end3s: '张开、握拳，可以一直玩下去', endAlt: '没有摄像头？按住鼠标或 G 键 = 握拳，松开 = 张开',
     r1: '🎹 两边是钢琴键盘：左边低音，右边高音', r2: '✋ 手放在琴键上方，手指像弹琴一样往下按就会出声，只有该弹的音才会响',
-    r3: '✨ 跟着发光的琴键弹，树上同色的彩球也会一起亮', r4: '🎁 前 12 天树已经帮你开好了，每弹完一句，再开一天（13–24）',
+    r3: '✨ 跟着发光的琴键弹，树上同色的彩球也会一起亮', r4: '🎁 树已经示范了 6 句、打开前 6 天；轮到你弹同样的 6 句，每弹完一句开一天（7–12）',
     r5: '👋👋 双手一起向下拍 3 次：让树自己演奏，再拍 3 次停下', r6: '❄️ 手在屏幕最顶部晃一晃：会下雪',
     go: '准备好啦，就拍拍手', clapTip: '先把两只手张开放到镜头前，再用力拍一下', readyBtn: '没摄像头？点这里或按空格开始',
     seen0: '👀 还没看到手', seen1: '👀 只看到一只手', seen2: '👀 看到两只手，先张开', seenOpen: '👐 张开了，拍！',
@@ -179,28 +181,31 @@ const I18N = {
     noCam: '没拿到摄像头，可以按住鼠标聚树、点琴键弹奏', loading: '正在加载手势识别…', loaded: '手势识别好啦 ✋ 双手握拳试试', loadFail: '手势模型加载失败，先用鼠标玩吧',
     slap: n => `👋👋 拍了 ${n}/3 下`, nextSong: n => `🎵 下一首：《${n}》`,
     autoOn: '▶ 树自己演奏啦（双手再拍 3 次停下）', autoOff: '⏸ 停下了，换你来弹 🎹', go2: '开始！跟着发光的琴键弹 🎹',
-    stIntro: (n, c) => `🎶 开场演奏 · 《${n}》 · 🎁 第 ${c}/12 天`,
-    stFree: '🎹 自由弹奏：所有琴键都能弹 · 🎁 24/24 天都已打开',
-    stPlay: (n, p, tot, a, o) => `🎄 《${n}》 第 ${p}/${tot} 句 · ${a ? '▶ 自动演奏中' : '🎹 跟弹'} · 🎁 已开 ${o}/24`,
-    photos: n => `📷 已换成你的 ${n} 张照片`, wishes: n => `📝 导入了 ${n} 条祝福`,
+    stIntro: (n, c) => `🎶 树的示范 · 《${n}》 · 🎁 第 ${c}/6 天`,
+    stFree: '🎹 自由弹奏：所有琴键都能弹 · 🎁 12/12 天都已打开',
+    stPlay: (n, p, tot, a, o) => `🎄 《${n}》 第 ${p}/${tot} 句 · ${a ? '▶ 自动演奏中' : '🎹 跟弹'} · 🎁 已开 ${o}/12`,
+    photos: n => n >= 12 ? `📷 已换成你的照片（用前 12 张）` : `📷 已换成你的 ${n} 张照片，其余 ${12 - n} 天用默认照片`, wishes: n => `📝 导入了 ${n} 条祝福`,
+    photoNone: '没找到图片文件', 
+    giftHint: (n, tot) => `🤏 用拇指和食指捏住礼物，拖到圣诞树上挂好 · ${n}/${tot}`, giftAlt: '没有摄像头？用鼠标拖动礼物',
+    giftShow: '🎁 树下来了礼物！捏住它们，挂到圣诞树上吧', giftDone: '🎄 礼物都挂好啦！',
   },
   en: {
     langBtn: '🌐 中文', title: '🎄 Christmas Piano Advent Tree', titleH: '🎹 Christmas Piano Advent Tree',
     startP: 'Open in Chrome on a computer, click the button below and allow the camera', startBtn: 'Start ✨', startNoCam: 'No camera? Hold the mouse to grow the tree, click keys to play',
-    h1: '✋ Press down with your fingers to play (left low, right high); switch 1 / 3 / 5 fingers top right', h2: '✨ Follow the glowing key — the same-coloured bauble lights up too', h3: '🎁 Finish a phrase to open one advent day (days 13–24)',
+    h1: '✋ Press down with your fingers to play (left low, right high); switch 1 / 3 / 5 fingers top right', h2: '✨ Follow the glowing key — the same-coloured bauble lights up too', h3: '🎁 Finish a phrase to open one advent day (days 7–12), then hang the gifts',
     h4: '👋👋 Slap down with both hands 3 times: autoplay on / off', h5: '❄️ Wave a hand at the very top of the screen: snow',
     hk: 'Keys: S skip intro · A autoplay · H show/hide tips · V camera · F fullscreen · [ ] finger sensitivity',
-    photoBtn: '📷 Choose photos', txtBtn: '📝 Import wishes .txt',
+    photoBtn: '📷 Use my photos', txtBtn: '📝 Import wishes .txt',
     modeTitle: 'How to play:', m1: '☝️ One finger', m3: '🤟 Three fingers', m5: '🖐 Five fingers',
     modeBtn: n => `🎹 Mode: ${n === 1 ? 'one finger' : n === 3 ? 'three fingers' : 'five fingers'}`, modeSet: n => `Now playing with ${n} finger${n > 1 ? 's' : ''}`,
     camTip: 'Drag to move · drag corner to resize · double-click to reset',
     replay: '🔄 Play again <small>hold a finger here / click</small>', replayed: '🎄 Starting over! Make two fists to gather the tree',
-    banner: '🎶 The tree is playing for you… after 12 days it’s your turn', skip: '☝️ Skip intro ⏭ <small>hold a finger here / click / S</small>',
+    banner: '🎶 The tree is showing you how… after the first 6 days, you play the same 6 phrases', skip: '☝️ Skip intro ⏭ <small>hold a finger here / click / S</small>',
     greetZh: 'Thank you for spending<br>this year with me', greetBtn: '☝️ Finish 🎄 <small>hold a finger here / click</small>',
     end1: '✊✊ Clench both fists — hold this year’s memories tight', end1s: 'The longer you hold, the faster and brighter the tree spins', end2: '🖐🖐 Now open your hands — scatter the memories into the sky!',
     end3: '✊✊ Make fists again to gather the stars into a tree', end3s: 'Open, clench — play as long as you like', endAlt: 'No camera? Hold the mouse or G = fist, release = open',
     r1: '🎹 A piano on each side: low notes on the left, high on the right', r2: '✋ Hover over the keys and press down like on a real piano — only the right note will sound',
-    r3: '✨ Follow the glowing key — the same-coloured bauble on the tree lights up too', r4: '🎁 The tree already opened days 1–12; each phrase you play opens the next day (13–24)',
+    r3: '✨ Follow the glowing key — the same-coloured bauble on the tree lights up too', r4: '🎁 The tree played 6 phrases and opened days 1–6; now play the same 6 — each one opens the next day (7–12)',
     r5: '👋👋 Slap down with both hands 3 times to let the tree play; 3 more times to stop', r6: '❄️ Wave a hand at the very top of the screen: snow',
     go: 'Ready? Give a clap', clapTip: 'Open both hands in front of the camera, then clap firmly', readyBtn: 'No camera? Click here or press Space',
     seen0: '👀 No hands yet', seen1: '👀 Only one hand', seen2: '👀 Both hands seen — open them first', seenOpen: '👐 Open — now clap!',
@@ -210,10 +215,13 @@ const I18N = {
     noCam: 'No camera — hold the mouse to grow the tree and click keys to play', loading: 'Loading hand tracking…', loaded: 'Hand tracking ready ✋ Make two fists', loadFail: 'Hand model failed to load — try the mouse',
     slap: n => `👋👋 Slap ${n}/3`, nextSong: n => `🎵 Next: “${n}”`,
     autoOn: '▶ The tree is playing (slap 3 times to stop)', autoOff: '⏸ Stopped — your turn 🎹', go2: 'Go! Follow the glowing keys 🎹',
-    stIntro: (n, c) => `🎶 Intro · “${n}” · 🎁 Day ${c}/12`,
-    stFree: '🎹 Free play: every key works · 🎁 All 24 days opened',
-    stPlay: (n, p, tot, a, o) => `🎄 “${n}” phrase ${p}/${tot} · ${a ? '▶ Autoplay' : '🎹 Your turn'} · 🎁 Opened ${o}/24`,
-    photos: n => `📷 Using your ${n} photos`, wishes: n => `📝 Imported ${n} wishes`,
+    stIntro: (n, c) => `🎶 The tree shows you · “${n}” · 🎁 Day ${c}/6`,
+    stFree: '🎹 Free play: every key works · 🎁 All 12 days opened',
+    stPlay: (n, p, tot, a, o) => `🎄 “${n}” phrase ${p}/${tot} · ${a ? '▶ Autoplay' : '🎹 Your turn'} · 🎁 Opened ${o}/12`,
+    photos: n => n >= 12 ? `📷 Using your photos (first 12)` : `📷 Using your ${n} photos; the other ${12 - n} days keep the defaults`, wishes: n => `📝 Imported ${n} wishes`,
+    photoNone: 'No image files found',
+    giftHint: (n, tot) => `🤏 Pinch a gift with thumb and index finger, drag it onto the tree · ${n}/${tot}`, giftAlt: 'No camera? Drag the gifts with the mouse',
+    giftShow: '🎁 Gifts under the pianos! Pinch them and hang them on the tree', giftDone: '🎄 All the gifts are on the tree!',
   },
 };
 let lang = 'zh';
@@ -276,21 +284,32 @@ const curNote = () => songs[songIdx].phrases[phraseIdx][noteIdx];
 const nextNote = () => {
   const ph = songs[songIdx].phrases[phraseIdx];
   if (noteIdx + 1 < ph.length) return ph[noteIdx + 1];
-  const np = songs[songIdx].phrases[phraseIdx + 1];
-  return np ? np[0] : songs[(songIdx + 1) % songs.length].phrases[0][0];
+  return songs[songIdx].phrases[(phraseIdx + 1) % PHRASES][0];
 };
 
 /* ---------------- 日历 ---------------- */
 const DEFAULT_WISH = ['今天也要好好吃饭 🍜','给自己泡一杯热可可 ☕','给想念的人发一条消息 💌','早点睡，梦里会下雪 🌙','出门晒十分钟太阳 ☀️','听一首最爱的歌 🎧','夸夸今天的自己 ✨','整理一下书桌，心情也会变亮 🧹','吃一块甜甜的点心 🍪','拍一张今天的天空 ☁️','给家里打个电话 📞','记得多喝水 💧','做一件拖了很久的小事 ✅','对着镜子笑一下 😊','换上最暖和的毛衣 🧶','把手机放下，散步十分钟 🚶','写下三件今天开心的事 📝','去超市买一样没吃过的零食 🛒','给朋友一个拥抱 🤗','看一部温暖的电影 🎬','冬至快乐，吃点热乎的 🥟','许一个小小的愿望 ⭐','把礼物包好，明天就是平安夜 🎀','平安夜快乐，圣诞快乐！🎄'];
 const DEFAULT_WISH_EN = ['Have a proper meal today 🍜','Make yourself a hot chocolate ☕','Message someone you miss 💌','Sleep early — it might snow in your dreams 🌙','Get ten minutes of sunshine ☀️','Listen to your favourite song 🎧','Give yourself a compliment ✨','Tidy your desk and brighten your mood 🧹','Treat yourself to something sweet 🍪','Take a photo of today’s sky ☁️','Call home 📞','Remember to drink water 💧','Finish one small task you’ve been putting off ✅','Smile at yourself in the mirror 😊','Wear your cosiest jumper 🧶','Put your phone down and walk for ten minutes 🚶','Write down three happy things from today 📝','Buy a snack you’ve never tried 🛒','Give a friend a hug 🤗','Watch a heart-warming film 🎬','Happy winter solstice — eat something warm 🥟','Make a little wish ⭐','Wrap the presents — Christmas Eve is tomorrow 🎀','Merry Christmas Eve, and Merry Christmas! 🎄'];
+// 共 12 天：树示范 6 句（第 1–6 天），玩家弹同样 6 句（第 7–12 天）
+const DAYS = 12, PHRASES = 6;
+const WISH_PICK = [0, 1, 2, 3, 5, 6, 9, 10, 16, 18, 21, 23];
+DEFAULT_WISH.splice(0, 24, ...WISH_PICK.map(i => DEFAULT_WISH[i]));
+DEFAULT_WISH_EN.splice(0, 24, ...WISH_PICK.map(i => DEFAULT_WISH_EN[i]));
 let wishes = DEFAULT_WISH.slice(), customWishes = null;
-// 日历照片由开发者放在 photos/ 文件夹：p01–p20 按顺序；第 21–24 天重复最后 4 张
-const PHOTO_COUNT = 20;
-const PHOTO_VER = '20261130'; // 换照片后改这个数字，强制浏览器重新加载
-const photoFor = day => { const n = day <= PHOTO_COUNT ? day : PHOTO_COUNT - (24 - day); return `photos/p${String(Math.max(1, n)).padStart(2, '0')}.jpg?v=${PHOTO_VER}`; };
+// 默认照片在 photos/ 文件夹：p01–p12 对应第 1–12 天
+const PHOTO_VER = '20261130b'; // 换照片后改这个数字，强制浏览器重新加载
+let userPhotos = [];           // 用户自己选的照片（只在本浏览器里用，不上传），不足 12 张的天数用默认照片
+const photoFor = day => userPhotos[day - 1] || `photos/p${String(day).padStart(2, '0')}.jpg?v=${PHOTO_VER}`;
 const photoCache = [];
-for (let d = 1; d <= PHOTO_COUNT; d++) { const im = new Image(); im.src = photoFor(d); photoCache.push(im); }
-let opened = 12, recapIdx = 0;
+for (let d = 1; d <= DAYS; d++) { const im = new Image(); im.src = photoFor(d); photoCache.push(im); }
+function loadPhotos(files) {
+  const imgs = [...files].filter(f => f.type.startsWith('image/')).slice(0, DAYS);
+  if (!imgs.length) { toast(t('photoNone')); return; }
+  userPhotos.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+  userPhotos = imgs.map(f => URL.createObjectURL(f));
+  toast(t('photos', imgs.length));
+}
+let opened = PHRASES, recapIdx = 0;
 const defaultImgCache = {};
 function defaultImg(day) {
   if (defaultImgCache[day]) return defaultImgCache[day];
@@ -318,13 +337,14 @@ function openNextDay() {
   starBoost = 1;
   if (state === 'intro') {
     introCount++; showCard(introCount, false); updateStatus();
-    if (introCount >= 12) endIntro();
+    if (introCount >= PHRASES) endIntro();
     return;
   }
-  if (opened >= 24) { recapIdx = recapIdx % 24 + 1; showCard(recapIdx, true); return; }
+  if (state !== 'play') return;
+  if (opened >= DAYS) { recapIdx = recapIdx % DAYS + 1; showCard(recapIdx, true); return; }
   const day = opened + 1;
   opened = day; showCard(day, false);
-  if (opened === 24) setTimeout(showGreeting, 2300);
+  if (opened === DAYS && !freePlay) startGifts();
 }
 
 /* ---------------- 声音 ---------------- */
@@ -484,6 +504,7 @@ function layout() {
   boards[0] = { x: W * .215 - kbW / 2, y: y0, w: kbW, h: kbH, label: t('low') };
   boards[1] = { x: W * .81 - kbW / 2, y: y0, w: kbW, h: kbH, label: t('high') };
   tree.cx = W / 2; tree.top = H * .2; tree.bottom = H * .87; tree.R = Math.min(W * .12, H * .27);
+  placeGiftHomes();
   boards.forEach((b, side) => {
     const ks = keys.filter(k => k.side === side), whites = ks.filter(k => !k.black);
     const ww = b.w / whites.length, kh = b.h;
@@ -592,6 +613,7 @@ function gestures(now) {
   // 拍手确认
   if (state === 'ready') clapCheck(live, now);
   if (state === 'play' || state === 'ending') live.forEach(h => fingers(h));
+  if (state === 'gifts') pinchGifts(live);
   dwellCheck(live, now);
   if (state === 'play') {
     // 双手向下拍 3 次
@@ -691,7 +713,7 @@ function replay() {
   if (state !== 'ending') return;
   $('#replayBtn').style.display = 'none';
   state = 'scatter'; gather = 0; charge = 0; endPhase = 'tree'; exploding = false; holdGather = false;
-  auto = false; clearTimeout(autoTimer); introCount = 0; introEnding = false; opened = 12; recapIdx = 0; freePlay = false;
+  auto = false; clearTimeout(autoTimer); introCount = 0; introEnding = false; opened = PHRASES; recapIdx = 0; freePlay = false; resetGifts();
   bgmStop();
   songIdx = 0; phraseIdx = 0; noteIdx = 0;
   parts.forEach(p => { p.sx = Math.random(); p.sy = Math.random(); });
@@ -792,6 +814,184 @@ function drawFireworks(dt, now) {
   ctx.restore();
 }
 
+/* ---------------- 礼物：弹完第 12 天后，两架钢琴下各出现 3 个礼盒；拇指+食指捏住拖到树上挂好 ---------------- */
+// 配色取自树上的金色螺旋、红绿彩球，让礼物和树看起来是一套
+const GIFT_STYLE = [
+  { col: '#c8183a', rib: '#ffd978', sz: 50 }, { col: '#1f8a4c', rib: '#ffd978', sz: 42 }, { col: '#f4c95d', rib: '#c8183a', sz: 46 },
+  { col: '#fff6e6', rib: '#d7263d', sz: 44 }, { col: '#3f6fe0', rib: '#ffe9a8', sz: 50 }, { col: '#a14ad9', rib: '#ffd978', sz: 40 },
+];
+const gifts = GIFT_STYLE.map((st, i) => ({ ...st, i, state: 'home', x: 0, y: 0, hx: 0, hy: 0, h: 0, a: 0, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, tz: 1, owner: null, sw: Math.random() * TAU }));
+let giftsAt = 0, giftsHung = 0, mouseGift = null;
+const giftsVisible = () => state === 'gifts' && performance.now() > giftsAt;
+function placeGiftHomes() {
+  const by = boards[0].y + boards[0].h;
+  const gy = Math.min(H * .9, by + 66 * S);
+  const xs = [.255, .3, .345, .655, .7, .745], dy = [6, -4, 8, 8, -4, 6];
+  gifts.forEach((g, i) => { g.hx = W * xs[i]; g.hy = gy + dy[i] * S; if (g.state === 'home') { g.x = g.hx; g.y = g.hy; } });
+}
+function resetGifts() {
+  giftsHung = 0; mouseGift = null;
+  gifts.forEach(g => { g.state = 'home'; g.owner = null; g.t = 0; });
+  placeGiftHomes();
+}
+function startGifts() {
+  state = 'gifts'; auto = false; clearTimeout(autoTimer);
+  resetGifts();
+  giftsAt = performance.now() + 2300;   // 等第 12 天的照片卡片收起来
+  ['#help', '#status'].forEach(s => $(s).style.display = 'none');
+  setTimeout(() => {
+    if (state !== 'gifts') return;
+    toast(t('giftShow')); spawnSnow(40);
+    [67, 72, 76].forEach((m, i) => setTimeout(() => playNote(m, .5), i * 110));
+  }, 2300);
+}
+function pickGift(x, y) {
+  let best = null, bd = 1e9;
+  gifts.forEach(g => {
+    if (g.state !== 'home' && g.state !== 'back') return;
+    const d = Math.hypot(g.x - x, g.y - y);
+    if (d < bd && d < Math.max(70 * S, g.sz * S * 1.3)) { bd = d; best = g; }
+  });
+  return best;
+}
+function grabGift(g, owner) { g.state = 'drag'; g.owner = owner; playNote(79, .35); }
+function overTree(x, y) {
+  const th = tree.bottom - tree.top, hh = (y - tree.top) / th;
+  return hh > .1 && hh < 1.05 && Math.abs(x - tree.cx) < tree.R * Math.max(hh, .2) + 45 * S;
+}
+const angDiff = (a, b) => { let d = (a - b) % TAU; if (d < 0) d += TAU; return Math.min(d, TAU - d); };
+function dropGift(g) {
+  g.owner = null;
+  if (!overTree(g.x, g.y)) { g.state = 'back'; g.fx = g.x; g.fy = g.y; g.t = 0; return; }
+  // 落点换算成树上的位置（高度 h、角度 a），转到正面；和已挂的礼物错开
+  const th = tree.bottom - tree.top;
+  let h = Math.min(.86, Math.max(.3, (g.y - tree.top) / th));
+  const c = Math.max(-.8, Math.min(.8, (g.x - tree.cx) / (h * tree.R)));
+  const a = Math.acos(c) - spin;
+  for (let k = 0; k < 8 && gifts.some(o => o !== g && (o.state === 'hung' || o.state === 'fly') && Math.abs(o.h - h) < .09 && angDiff(o.a, a) < .7); k++)
+    h = h + .1 > .86 ? .32 + (h + .1 - .86) : h + .1;
+  g.h = h; g.a = a;
+  g.state = 'fly'; g.fx = g.x; g.fy = g.y; g.t = 0;
+  playNote(84, .4);
+}
+function onGiftHung(g) {
+  giftsHung++;
+  playNote(88, .45); setTimeout(() => playNote(91, .35), 90);
+  starBoost = Math.max(starBoost, .7);
+  for (let i = 0; i < 26; i++) {
+    const an = Math.random() * TAU, sp = (60 + Math.random() * 110) * S;
+    sparks.push({ x: g.tx, y: g.ty, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, g: 40 * S, life: .6 + Math.random() * .4, age: 0, col: i % 2 ? g.rib : '#fff3c4', conf: false });
+  }
+  if (giftsHung >= gifts.length) {
+    toast(t('giftDone')); starBoost = 1; spawnSnow(90);
+    [72, 76, 79, 84].forEach((m, i) => setTimeout(() => playNote(m, .6), 200 + i * 120));
+    setTimeout(() => {
+      if (state !== 'gifts') return;
+      state = 'play'; $('#status').style.display = 'block';
+      showGreeting();
+    }, 1600);
+  }
+}
+/* 手势：拇指尖和食指尖靠近 = 捏住（按手的大小算，远近都准），分开 = 松手 */
+function pinchGifts(live) {
+  const visible = giftsVisible();
+  live.forEach(h => {
+    const d = dist(h.pts[4], h.pts[8]) / handSize(h.pts);
+    const was = !!h.pinch;
+    h.pinch = was ? d < .5 : d < .3;
+    h.px = (h.pts[4].x + h.pts[8].x) / 2; h.py = (h.pts[4].y + h.pts[8].y) / 2;
+    if (!visible) return;
+    if (h.pinch && !was && !h.held) { const g = pickGift(h.px, h.py); if (g) { h.held = g; grabGift(g, h.label); } }
+    if (h.held && h.held.state === 'drag') { h.held.x += (h.px - h.held.x) * .6; h.held.y += (h.py - h.held.y) * .6; }
+    if (!h.pinch && h.held) { if (h.held.state === 'drag') dropGift(h.held); h.held = null; }
+  });
+  // 手突然丢了：礼物就地松开
+  gifts.forEach(g => {
+    if (g.state !== 'drag' || g.owner === 'mouse') return;
+    const h = hands[g.owner];
+    if (!h || !h.alive || h.held !== g) { if (h) h.held = null; dropGift(g); }
+  });
+}
+function drawGift(x, y, size, g, alpha, tilt) {
+  const w = size, bh = size * .78, lidH = size * .24, rw = size * .16;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt || 0); ctx.globalAlpha = alpha;
+  const top = -bh / 2 + lidH * .3;
+  // 盒身
+  let gr = ctx.createLinearGradient(-w / 2, top, w / 2, bh / 2);
+  gr.addColorStop(0, g.col); gr.addColorStop(1, shade(g.col, -.35));
+  rr(-w * .46, top + lidH * .6, w * .92, bh - lidH * .6 - lidH * .3, w * .06); ctx.fillStyle = gr; ctx.fill();
+  // 盒盖
+  gr = ctx.createLinearGradient(0, top, 0, top + lidH);
+  gr.addColorStop(0, shade(g.col, .18)); gr.addColorStop(1, shade(g.col, -.15));
+  rr(-w / 2, top, w, lidH, w * .06); ctx.fillStyle = gr; ctx.fill();
+  // 丝带
+  ctx.fillStyle = g.rib;
+  ctx.fillRect(-rw / 2, top, rw, bh - lidH * .3);
+  ctx.globalAlpha = alpha * .9; ctx.fillRect(-w / 2, top + lidH * .32, w, rw * .55); ctx.globalAlpha = alpha;
+  // 蝴蝶结
+  ctx.strokeStyle = g.rib; ctx.lineWidth = Math.max(1.2, size * .08);
+  [-1, 1].forEach(sd => { ctx.beginPath(); ctx.ellipse(sd * w * .17, top - size * .1, w * .17, size * .1, sd * -.45, 0, TAU); ctx.stroke(); });
+  ctx.beginPath(); ctx.arc(0, top - size * .03, size * .07, 0, TAU); ctx.fill();
+  // 高光
+  ctx.globalAlpha = alpha * .25; ctx.fillStyle = '#fff';
+  rr(-w * .4, top + lidH * .8, w * .12, bh * .45, w * .05); ctx.fill();
+  ctx.restore();
+}
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const giftHungSize = depth => (20 + 7 * depth) * S;
+/* 地上的、被拖着的、正在飞的、正在回去的礼物（挂好的在 drawTree 里和彩球一起按前后画） */
+function drawGifts(dt) {
+  const now = performance.now();
+  const fade = Math.min(1, Math.max(0, (now - giftsAt) / 600));
+  gifts.forEach(g => {
+    if (g.state === 'hung') return;
+    if (g.state === 'fly') {
+      g.t = Math.min(1, g.t + dt / .55);
+      const e = 1 - Math.pow(1 - g.t, 3);
+      g.x = g.fx + (g.tx - g.fx) * e; g.y = g.fy + (g.ty - g.fy) * e - Math.sin(e * Math.PI) * 40 * S;
+      drawGift(g.x, g.y, g.sz * S + (giftHungSize(.5 + .5 * g.tz) - g.sz * S) * e, g, 1, 0);
+      if (g.t >= 1) { g.state = 'hung'; onGiftHung(g); }
+      return;
+    }
+    if (state !== 'gifts') return;
+    if (g.state === 'back') {
+      g.t = Math.min(1, g.t + dt / .45); const e = 1 - Math.pow(1 - g.t, 3);
+      g.x = g.fx + (g.hx - g.fx) * e; g.y = g.fy + (g.hy - g.fy) * e;
+      if (g.t >= 1) g.state = 'home';
+    }
+    const drag = g.state === 'drag', size = g.sz * S * (drag ? 1.12 : 1);
+    if (!drag && fade >= 1) { // 呼吸光晕，提示可以拿
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const gl = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, size * 1.1);
+      gl.addColorStop(0, 'rgba(255,220,140,.35)'); gl.addColorStop(1, 'rgba(255,220,140,0)');
+      ctx.globalAlpha = .5 + .5 * Math.sin(T * 3 + g.i); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(g.x, g.y, size * 1.1, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    if (drag && overTree(g.x, g.y)) { // 拖到树上方时，树会亮一下表示“可以松手”
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const gl = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, size * 1.6);
+      gl.addColorStop(0, 'rgba(255,240,180,.55)'); gl.addColorStop(1, 'rgba(255,240,180,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(g.x, g.y, size * 1.6, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    drawGift(g.x, g.y + (drag ? 0 : (1 - fade) * 30 * S), size, g, fade, drag ? Math.sin(T * 5) * .08 : 0);
+  });
+}
+function drawGiftHint() {
+  if (!giftsVisible()) return;
+  const y = H * .07;
+  ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.shadowColor = 'rgba(255,210,120,.9)'; ctx.shadowBlur = 16;
+  ctx.font = `600 ${24 * S}px -apple-system,"PingFang SC",sans-serif`;
+  ctx.globalAlpha = .8 + .2 * Math.sin(T * 2.5);
+  ctx.fillText(t('giftHint', giftsHung, gifts.length), W / 2, y);
+  ctx.shadowBlur = 0; ctx.globalAlpha = .6; ctx.font = `${14 * S}px -apple-system,"PingFang SC",sans-serif`;
+  ctx.fillText(t('giftAlt'), W / 2, y + 24 * S);
+  ctx.restore();
+}
+
 /* 弯指弹琴：看食指、中指、无名指的弯曲角度（3D，和手离镜头远近无关）。
    - 每根手指有自己的“放松基准”，比基准多弯 PRESS_T 弧度算按下，回到 RELEASE_T 以内才算抬起（防抖）
    - 按哪个键看“开始弯之前”指尖的位置，弯的时候指尖会滑，不用它
@@ -876,10 +1076,7 @@ function advance() {
   if (noteIdx >= songs[songIdx].phrases[phraseIdx].length) {
     noteIdx = 0; phraseIdx++;
     openNextDay();
-    if (phraseIdx >= songs[songIdx].phrases.length) {
-      phraseIdx = 0; songIdx = (songIdx + 1) % songs.length;
-      if (state === 'play') setTimeout(() => toast(t('nextSong', sname(songs[songIdx]))), 2100);
-    }
+    if (phraseIdx >= PHRASES) phraseIdx = 0;   // 只用《铃儿响叮当》前 6 句
   }
   updateStatus();
 }
@@ -902,7 +1099,7 @@ function updateStatus() {
   if (state !== 'play') return;
   if (freePlay) { $('#status').textContent = t('stFree'); return; }
   const s = songs[songIdx];
-  $('#status').textContent = t('stPlay', sname(s), phraseIdx + 1, s.phrases.length, auto, opened);
+  $('#status').textContent = t('stPlay', sname(s), phraseIdx + 1, PHRASES, auto, opened);
 }
 function startIntro() {
   state = 'intro'; introCount = 0; introEnding = false;
@@ -925,7 +1122,7 @@ function endIntro(skip) {
 function startPlay() {
   if (state !== 'ready') return;
   state = 'play';
-  songIdx = 0; phraseIdx = 0; noteIdx = 0; auto = false; introEnding = false; opened = 12; recapIdx = 0;
+  songIdx = 0; phraseIdx = 0; noteIdx = 0; auto = false; introEnding = false; opened = PHRASES; recapIdx = 0;
   $('#ready').classList.remove('show');
   ['#help', '#status'].forEach(s => $(s).style.display = 'block');
 
@@ -1021,13 +1218,26 @@ function drawTree() {
   ctx.restore();
   // 彩球（无数字）
   const ba = Math.max(0, (gather - .82) / .18);
+  // 挂在树上的礼物：和彩球一样跟着树转，算好位置（飞过去的礼物也要用）
+  gifts.forEach(g => {
+    if (g.state !== 'hung' && g.state !== 'fly') return;
+    const r = g.h * R * .92, an = g.a + rot;
+    g.tz = Math.sin(an); g.tx = cx + Math.cos(an) * r; g.ty = top + g.h * th + g.tz * r * .16 + 4 * S;
+  });
   if (ba > 0) {
     const hint = state === 'play' && !auto && !freePlay ? curNote().midi : -1;
     const list = balls.map(b => {
       const r = b.h * R * 1.0, an = b.a + rot;
       b.z = Math.sin(an); b.x = cx + Math.cos(an) * r; b.y = top + b.h * th + b.z * r * .16; return b;
-    }).sort((a, b) => a.z - b.z);
+    });
+    gifts.forEach(g => { if (g.state === 'hung') list.push({ gift: g, z: g.tz }); });
+    list.sort((a, b) => a.z - b.z);
     for (const b of list) {
+      if (b.gift) {
+        const g = b.gift, depth = .5 + .5 * g.tz;
+        drawGift(g.tx, g.ty, giftHungSize(depth), g, ba * (.5 + .5 * depth), Math.sin(T * 1.6 + g.sw) * .1);
+        continue;
+      }
       const depth = .5 + .5 * b.z, rad = (6.5 + 2 * depth) * S * (1 + b.glow * .45);
       ctx.save(); ctx.globalAlpha = ba * (.45 + .55 * depth);
       if (b.glow > .01 || b.key.midi === hint) {
@@ -1111,6 +1321,12 @@ function drawHands() {
     ctx.fillStyle = 'rgba(255,255,255,.7)';
     p.forEach(q => { ctx.beginPath(); ctx.arc(q.x, q.y, 2.5 * S, 0, TAU); ctx.fill(); });
     ctx.globalCompositeOperation = 'lighter';
+    if (state === 'gifts' && h.px != null) {
+      ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 2.5 * S; ctx.globalAlpha = h.pinch ? 1 : .6;
+      ctx.beginPath(); ctx.arc(h.px, h.py, (h.pinch ? 10 : 16) * S, 0, TAU); ctx.stroke();
+      if (h.pinch) { ctx.fillStyle = 'rgba(255,224,138,.5)'; ctx.fill(); }
+      ctx.restore(); return;
+    }
     FINGERS.forEach(f => {
       const tip = f[3], fi = FINGERS.indexOf(f), q = p[tip];
       const col = '#ffe9a8', rad = 12 * S;
@@ -1171,7 +1387,9 @@ function frame(now) {
   drawSnow(dt);
   drawTree();
   drawStar(tree.cx, (tree.topNow || tree.top) - 8 * S, Math.min(1, gather * 1.2));
-  if (state === 'intro' || state === 'ready' || state === 'play' || state === 'ending') { drawBoards(); drawTrails(dt); }
+  if (state === 'intro' || state === 'ready' || state === 'play' || state === 'ending' || state === 'gifts') { drawBoards(); drawTrails(dt); }
+  drawGifts(dt);
+  if (state === 'gifts') drawGiftHint();
   if (state === 'scatter') drawGatherHint();
   if (state === 'ending' && !$('#greet').classList.contains('show')) drawEndHint();
   drawFireworks(dt, now);
@@ -1185,15 +1403,17 @@ cv.addEventListener('mousedown', e => {
   initAudio();
   if (state === 'ending') { const k = hitKey(e.clientX, e.clientY); if (k) { pressKey(k, 'user'); mouseKey = k; } else mouseHold = true; return; }
   if (state === 'scatter') { mouseHold = true; return; }
+  if (state === 'gifts') { const g = giftsVisible() && pickGift(e.clientX, e.clientY); if (g) { mouseGift = g; grabGift(g, 'mouse'); } return; }
   if (state === 'play') { const k = hitKey(e.clientX, e.clientY); if (k) { pressKey(k, 'user'); mouseKey = k; } }
 });
 cv.addEventListener('mousemove', e => {
+  if (mouseGift) { mouseGift.x = e.clientX; mouseGift.y = e.clientY; return; }
   if ((state !== 'play' && state !== 'ending') || !(e.buttons & 1) || mouseHold) return;
   const k = hitKey(e.clientX, e.clientY);
   if (k && k !== mouseKey) pressKey(k, 'user');
   mouseKey = k;
 });
-addEventListener('mouseup', () => { mouseHold = false; mouseKey = null; });
+addEventListener('mouseup', () => { mouseHold = false; mouseKey = null; if (mouseGift) { if (mouseGift.state === 'drag') dropGift(mouseGift); mouseGift = null; } });
 addEventListener('keydown', e => {
   if (e.repeat) return;
   const c = e.key.toLowerCase();
@@ -1214,6 +1434,10 @@ function toggleHelp() { const el = $('#help'); el.style.display = el.style.displ
 $('#skipBtn').onclick = () => endIntro(true);
 $('#readyBtn').onclick = () => { initAudio(); startPlay(); };
 $('#modeBtn').onclick = () => setMode(playMode === 1 ? 3 : playMode === 3 ? 5 : 1);
+$('#photoBtn').onclick = () => $('#photoIn').click();
+$('#photoIn').onchange = e => { loadPhotos(e.target.files); e.target.value = ''; };
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) loadPhotos(e.dataTransfer.files); });
 document.querySelectorAll('.modes .dwell').forEach(b => b.onclick = () => setMode(+b.dataset.mode));
 
 /* 摄像头小窗：拖动移动，拖右下角（或滚轮）缩放，双击还原；位置和大小会记住 */

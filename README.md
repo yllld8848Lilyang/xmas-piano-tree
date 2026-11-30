@@ -1,18 +1,19 @@
 # 🎄 Christmas Piano Advent Tree / 圣诞钢琴日历树
 
-A hand-gesture Christmas web game: gather the stars into a tree with your fists, watch the tree play and open days 1–12 of an advent calendar, then play the piano with your fingers to open days 13–24.
+A hand-gesture Christmas web game: gather the stars into a tree with your fists, watch the tree play 6 phrases of Jingle Bells and open days 1–6, then play the same 6 phrases with your fingers to open days 7–12. Finally, pinch the gifts under the pianos and hang them on the tree.
 
-用手势玩的圣诞网页小游戏：双手握拳把星光聚成圣诞树，树先自动演奏、打开 1–12 天日历；之后你用手指弹钢琴，打开 13–24 天。
+用手势玩的圣诞网页小游戏：双手握拳把星光聚成圣诞树，树先示范《铃儿响叮当》6 句、打开第 1–6 天；你再用手指弹同样的 6 句，打开第 7–12 天。最后用拇指和食指捏住钢琴下的礼物，挂到圣诞树上。
 
 **Play / 试玩：** https://yllld8848lilyang.github.io/xmas-piano-tree/
 
 - Open in Chrome on a computer and allow the camera. / 请用电脑 Chrome 打开，并允许摄像头。
 - Hand tracking uses MediaPipe Hands (loaded online). / 手势识别使用在线加载的 MediaPipe Hands。
 - No camera? Mouse and keyboard work too. / 没有摄像头也可以用鼠标和键盘玩。
+- Use your own photos: click **📷 Use my photos** (top right) or drop images onto the page. They stay in your browser and are not uploaded; days without a photo keep the defaults. / 右上角「📷 换成我的照片」或把图片拖进页面即可换成自己的照片，只在你的浏览器里使用、不会上传；不足 12 张的天数用默认照片。
 
 Single-file app: everything is in `index.html`.
 
 ## For the developer / 开发者说明
 
-- Calendar photos live in `photos/` as `p01.jpg` … `p20.jpg` (web-size copies, no EXIF). Days 21–24 reuse p17–p20. To change them, replace the files and update `PHOTO_COUNT` in `index.html`.
-- 日历照片在 `photos/` 文件夹（压缩后的网页版，已去掉拍摄信息）。第 21–24 天重复最后 4 张。
+- Default calendar photos are `photos/p01.jpg` … `p12.jpg` for days 1–12 (web-size copies, no EXIF). After replacing them, bump `PHOTO_VER` in `index.html` so browsers reload them. (`p13`–`p20` are spare and not used.)
+- 默认日历照片是 `photos/p01–p12`，对应第 1–12 天。换照片后把 `index.html` 里的 `PHOTO_VER` 改个数字，浏览器才会重新加载。（`p13–p20` 是备用的，游戏里不用。）
