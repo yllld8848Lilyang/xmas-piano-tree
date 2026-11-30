@@ -30,11 +30,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#03040c;font-family:
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(10px);background:rgba(20,22,30,.9);border:1px solid rgba(255,215,130,.35);padding:10px 22px;border-radius:22px;font-size:15px;opacity:0;transition:all .3s;pointer-events:none;z-index:30;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* 日历卡片 */
-#card{position:fixed;left:50%;top:50%;width:min(26vw,40vh);background:#fff;padding:12px 12px 0;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(255,220,140,.25);transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .35s;pointer-events:none;z-index:15}
-#card.show{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1}
-#card .ph{width:100%;aspect-ratio:3/4;overflow:hidden;background:#ddd}
-#card img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-#cardCap{color:#333;font-size:15px;text-align:center;padding:12px 6px 14px;line-height:1.5}
+.pcard{position:fixed;left:50%;top:50%;width:min(26vw,40vh);background:#fff;padding:12px 12px 0;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(255,220,140,.25);transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .35s;pointer-events:none;z-index:15;will-change:transform,opacity}
+.pcard.show{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1}
+/* 收起：缩小、轻轻转动、飘向树顶并淡出（和下一张错开，不会互相挤） */
+.pcard.out{transform:translate(-50%,-110%) scale(.25) rotate(8deg);opacity:0;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .45s ease-in}
+.pcard .ph{width:100%;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pcard .cap{color:#333;font-size:15px;text-align:center;padding:12px 6px 14px;line-height:1.5}
 /* 开始页 */
 #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,#0d1430 0%,#03040c 70%);z-index:40}
 #start h1{font-size:40px;letter-spacing:2px}
@@ -118,7 +120,7 @@ input[type=file]{display:none}
 </div></div></div>
 <div id="cam"><video id="video" playsinline muted></video><div id="camTip" data-i18n="camTip"></div><div id="camRz"></div></div>
 <div id="toast"></div>
-<div id="card"><div class="ph"><img id="cardImg" alt="" draggable="false"></div><div id="cardCap"></div></div>
+
 
 <div id="ready">
   <div class="cane"><div class="rbox" id="rbox">
@@ -333,11 +335,40 @@ function defaultImg(day) {
   return (defaultImgCache[day] = c.toDataURL('image/jpeg', .9));
 }
 let cardTimer = null;
+/* 日历卡片：每一天都是一张新卡片。
+   先等照片解码好再弹出（不会先闪出上一张或白底），上一张还在时先让它飘走，新卡片稍后弹入 */
+let cardSeq = 0;
+function retireCard(el) {
+  if (!el || el.classList.contains('out')) return;
+  el.classList.remove('show'); el.classList.add('out');
+  setTimeout(() => el.remove(), 650);
+}
+function hideCards() { cardSeq++; clearTimeout(cardTimer); document.querySelectorAll('.pcard').forEach(retireCard); }
 function showCard(day, recap) {
-  const img = $('#cardImg'); img.onerror = () => { img.onerror = null; img.src = defaultImg(day); }; img.src = photoFor(day);
-  $('#cardCap').textContent = (recap ? t('recap', day) : t('day', day)) + (wishes[day - 1] || DEFAULT_WISH[day - 1]);
-  const el = $('#card'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-  clearTimeout(cardTimer); cardTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  const seq = ++cardSeq;
+  const pre = new Image(); pre.src = photoFor(day);
+  const loaded = new Promise(res => {
+    if (pre.decode) pre.decode().then(() => res(true), () => res(false));
+    else { pre.onload = () => res(true); pre.onerror = () => res(false); }
+  });
+  const timeout = new Promise(res => setTimeout(() => res(pre.complete && pre.naturalWidth > 0), 900));
+  Promise.race([loaded, timeout]).then(ok => {
+    if (seq !== cardSeq) return;                    // 已经有更新的一张了，这张不再显示
+    const old = [...document.querySelectorAll('.pcard:not(.out)')];
+    old.forEach(retireCard);
+    const el = document.createElement('div'); el.className = 'pcard';
+    const ph = document.createElement('div'); ph.className = 'ph';
+    const img = document.createElement('img'); img.alt = ''; img.draggable = false;
+    img.src = ok ? pre.src : defaultImg(day);
+    const cap = document.createElement('div'); cap.className = 'cap';
+    cap.textContent = (recap ? t('recap', day) : t('day', day)) + (wishes[day - 1] || DEFAULT_WISH[day - 1]);
+    ph.appendChild(img); el.append(ph, cap); document.body.appendChild(el);
+    setTimeout(() => {                              // 上一张先飘走一点，再弹入新的
+      if (seq !== cardSeq) { el.remove(); return; }
+      requestAnimationFrame(() => el.classList.add('show'));
+      clearTimeout(cardTimer); cardTimer = setTimeout(() => retireCard(el), 2000);
+    }, old.length ? 260 : 0);
+  });
 }
 function openNextDay() {
   starBoost = 1;
@@ -687,7 +718,7 @@ let greetTimer = null, fwUntil = 0;
 function showGreeting() {
   $('#greet').classList.add('show');
   auto = false; clearTimeout(autoTimer); freePlay = true; updateStatus();
-  clearTimeout(cardTimer); $('#card').classList.remove('show');
+  hideCards();
   bgmStart();
   fwUntil = performance.now() + 9000; starBoost = 1;
   const gin = $('#gin');
@@ -710,7 +741,7 @@ function startEnding() {
   state = 'ending'; endPhase = 'tree'; charge = 0; exploding = false;
   auto = false; clearTimeout(autoTimer);
   ['#help', '#status'].forEach(s => $(s).style.display = 'none');
-  $('#card').classList.remove('show');
+  hideCards();
   $('#replayBtn').style.display = 'block';
   [60, 64, 67, 72].forEach((m, i) => setTimeout(() => playNote(m, .6), i * 90));
 }
@@ -1121,7 +1152,7 @@ function endIntro(skip) {
   $('#banner').style.display = 'none';
   setTimeout(() => {
     state = 'ready'; readyShownAt = performance.now(); clap = { farT: 0, closeT: 0, lastD: 9, bothT: 0 };
-    $('#card').classList.remove('show');
+    hideCards();
     $('#ready').classList.add('show');
   }, skip ? 200 : 2600);
 }
