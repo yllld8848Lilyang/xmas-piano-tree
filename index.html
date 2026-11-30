@@ -286,7 +286,8 @@ const DEFAULT_WISH_EN = ['Have a proper meal today 🍜','Make yourself a hot ch
 let wishes = DEFAULT_WISH.slice(), customWishes = null;
 // 日历照片由开发者放在 photos/ 文件夹：p01–p20 按顺序；第 21–24 天重复最后 4 张
 const PHOTO_COUNT = 20;
-const photoFor = day => { const n = day <= PHOTO_COUNT ? day : PHOTO_COUNT - (24 - day); return `photos/p${String(Math.max(1, n)).padStart(2, '0')}.jpg`; };
+const PHOTO_VER = '20261130'; // 换照片后改这个数字，强制浏览器重新加载
+const photoFor = day => { const n = day <= PHOTO_COUNT ? day : PHOTO_COUNT - (24 - day); return `photos/p${String(Math.max(1, n)).padStart(2, '0')}.jpg?v=${PHOTO_VER}`; };
 const photoCache = [];
 for (let d = 1; d <= PHOTO_COUNT; d++) { const im = new Image(); im.src = photoFor(d); photoCache.push(im); }
 let opened = 12, recapIdx = 0;
